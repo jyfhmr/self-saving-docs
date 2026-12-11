@@ -1,0 +1,34 @@
+# ============================================================
+# Nube Lavanda · api/.htaccess
+# Front controller + protección de código interno
+# ============================================================
+
+Options -Indexes
+DirectoryIndex index.php
+
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteBase /api/
+
+  # Hostinger puede ejecutar PHP como CGI/FastCGI y perder Authorization.
+  RewriteCond %{HTTP:Authorization} .
+  RewriteRule .* - [E=HTTP_AUTHORIZATION:%{HTTP:Authorization}]
+
+  # Nunca servir código interno directamente.
+  RewriteRule ^(Lib|Controllers|scripts|tests|logs)/ - [F,L]
+  RewriteRule ^(bootstrap|config|dev-router)\.php$ - [F,L]
+
+  # Front controller: /api/files -> /api/index.php
+  RewriteCond %{REQUEST_FILENAME} !-f
+  RewriteCond %{REQUEST_FILENAME} !-d
+  RewriteRule ^ index.php [L,QSA]
+</IfModule>
+
+<FilesMatch "\.(sql|log|ini|md|env)$">
+  Require all denied
+</FilesMatch>
+
+<IfModule mod_headers.c>
+  Header set X-Content-Type-Options "nosniff"
+  Header set Cache-Control "no-store, max-age=0"
+</IfModule>

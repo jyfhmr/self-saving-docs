@@ -1,0 +1,18 @@
+# Frontend build output / dependencias
+node_modules/
+dist/
+.vite/
+
+# Configuración local con secretos
+config.php
+config.local.php
+*.local
+
+# Logs y temporales
+api/logs/*.log
+*.log
+.DS_Store
+Thumbs.db
+
+# Herramientas locales (PHP portátil, MySQL de pruebas)
+.tools/
