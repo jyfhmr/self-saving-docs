@@ -15,6 +15,9 @@ import { NotFoundPage } from './pages/NotFoundPage';
 const HomePage = lazy(() => import('./pages/HomePage').then((module) => ({ default: module.HomePage })));
 const AdminPage = lazy(() => import('./pages/AdminPage').then((module) => ({ default: module.AdminPage })));
 
+
+const BASENAME = import.meta.env.BASE_URL.replace(/\/$/, '');
+
 const queryClient = new QueryClient({
   defaultOptions: {
     queries: {
@@ -39,7 +42,7 @@ export function App() {
     <QueryClientProvider client={queryClient}>
       <AuthProvider>
         <ToastProvider>
-          <BrowserRouter>
+          <BrowserRouter basename={BASENAME}>
             <Suspense fallback={<FullPageSpinner label="Cargando" />}>
               <Routes>
                 <Route path="/login" element={<LoginPage />} />

@@ -175,7 +175,18 @@ Hay dos archivos con responsabilidades distintas:
 - `public_html/.htaccess`: sirve la SPA y excluye `/api/`.
 - `public_html/api/.htaccess`: front controller de PHP, preserva `Authorization` en CGI/FastCGI y bloquea `Lib/`, `Controllers/`, `scripts/`, `tests/`, `logs/`, `bootstrap.php`, `config.php` y `dev-router.php`.
 
-No cambies `RewriteBase /api/` salvo que despliegues la API en otra ruta. Si el sitio está en un subdirectorio, ajusta también `base` en `frontend/vite.config.ts` y las reglas del `.htaccess` raíz.
+No cambies `RewriteBase /api/` salvo que despliegues la API en otra ruta.
+
+### Despliegue en subcarpeta (`/docedoce/`)
+
+Si la app está en `public_html/docedoce/`, la URL pública será `https://tudominio.com/docedoce/`. Ajusta:
+
+- `frontend/vite.config.ts`: `base: mode === 'production' ? '/docedoce/' : '/'`.
+- `frontend/src/App.tsx`: `<BrowserRouter basename="/docedoce">`.
+- `frontend/src/lib/api.ts`: base de API `/docedoce/api` (o déjala derivarse de `import.meta.env.BASE_URL`).
+- `public_html/docedoce/.htaccess`: `RewriteBase /docedoce/`.
+- `public_html/docedoce/api/.htaccess`: `RewriteBase /docedoce/api/`.
+- `config.php`: dentro de `public_html/docedoce/` (bloqueado por `<Files "config.php">`) o en la raíz del dominio, junto a `DO_NOT_UPLOAD_HERE`; `Config.php` busca también `dirname($libDir, 4) . '/config.php'`.
 
 ## 10. Primer acceso
 

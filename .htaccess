@@ -8,7 +8,7 @@ DirectoryIndex index.html
 
 <IfModule mod_rewrite.c>
   RewriteEngine On
-  RewriteBase /
+  RewriteBase /docedoce/
 
   # La API se gestiona en api/.htaccess; no la captura el fallback SPA.
   RewriteRule ^api(/|$) - [L]
@@ -18,6 +18,12 @@ DirectoryIndex index.html
   RewriteCond %{REQUEST_FILENAME} !-d
   RewriteRule ^ index.html [L]
 </IfModule>
+
+# Si config.php se queda dentro de docedoce, bloquéalo por web.
+<Files "config.php">
+  Require all denied
+</Files>
+
 
 <IfModule mod_headers.c>
   Header set X-Content-Type-Options "nosniff"

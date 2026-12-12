@@ -1,4 +1,5 @@
-const API_BASE = (import.meta.env.VITE_API_BASE_URL as string | undefined) ?? '/api';
+const BASE_PATH = import.meta.env.BASE_URL.replace(/\/$/, '');
+const API_BASE = (import.meta.env.VITE_API_BASE_URL as string | undefined) ?? `${BASE_PATH}/api`;
 const TOKEN_KEY = 'docedoce.jwt';
 
 export class ApiError extends Error {
