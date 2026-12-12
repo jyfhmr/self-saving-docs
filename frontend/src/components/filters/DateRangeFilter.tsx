@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { CalendarDays, ChevronDown, X } from 'lucide-react';
-import { formatDate } from '../../lib/format';
+import { formatDateOnly } from '../../lib/format';
 import { Button } from '../ui/Button';
 import { Input } from '../ui/Input';
 
@@ -46,7 +46,7 @@ export function DateRangeFilter({
 
   const active = Boolean(dateFrom || dateTo);
   const label = active
-    ? `${dateFrom ? formatDate(`${dateFrom}T00:00:00Z`) : '…'} – ${dateTo ? formatDate(`${dateTo}T00:00:00Z`) : '…'}`
+    ? `${dateFrom ? formatDateOnly(dateFrom) : '…'} – ${dateTo ? formatDateOnly(dateTo) : '…'}`
     : 'Fechas';
 
   const apply = () => {
@@ -89,7 +89,7 @@ export function DateRangeFilter({
         <div
           role="dialog"
           aria-label="Filtrar por fecha"
-          className="absolute left-0 top-[calc(100%+8px)] z-40 w-[min(20rem,calc(100vw-2rem))] rounded-3xl border border-lavender-200 bg-white p-4 shadow-soft"
+          className="absolute left-0 top-[calc(100%+8px)] z-50 w-[min(20rem,calc(100vw-2rem))] rounded-3xl border border-lavender-200 bg-white p-4 shadow-soft"
         >
           <div className="mb-3 flex items-center justify-between">
             <p className="text-sm font-bold text-lavender-900">Rango de fechas</p>

@@ -30,7 +30,7 @@ export function FiltersBar({
   const hasFilters = search.trim() !== '' || dateFrom !== '' || dateTo !== '' || sort !== 'recent';
 
   return (
-    <div className="mb-4 rounded-3xl border border-lavender-200/80 bg-white/70 p-3 shadow-sm backdrop-blur sm:p-4">
+    <div className="relative z-40 mb-4 rounded-3xl border border-lavender-200/80 bg-white/70 p-3 shadow-sm backdrop-blur sm:p-4">
       <div className="flex flex-col gap-2.5 lg:flex-row lg:items-center">
         <Input
           aria-label="Buscar archivos"

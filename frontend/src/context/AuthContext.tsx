@@ -82,9 +82,9 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
   useEffect(() => {
     const handleUnauthorized = () => logout();
-    window.addEventListener('nube:unauthorized', handleUnauthorized);
+    window.addEventListener('docedoce:unauthorized', handleUnauthorized);
 
-    return () => window.removeEventListener('nube:unauthorized', handleUnauthorized);
+    return () => window.removeEventListener('docedoce:unauthorized', handleUnauthorized);
   }, [logout]);
 
   const login = useCallback(async (email: string, password: string) => {

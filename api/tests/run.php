@@ -32,7 +32,7 @@ $token = Jwt::encode([
     'role' => 'usuario',
     'iat' => $now,
     'exp' => $now + 300,
-    'iss' => 'nube-lavanda',
+    'iss' => 'docedoce',
 ], $secret);
 
 $payload = Jwt::decode($token, $secret);

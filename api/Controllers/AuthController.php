@@ -56,7 +56,7 @@ final class AuthController
             'role' => (string) $user['role'],
             'iat' => $now,
             'exp' => $now + $ttl,
-            'iss' => (string) Config::get('jwt.issuer', 'nube-lavanda'),
+            'iss' => (string) Config::get('jwt.issuer', 'docedoce'),
         ], (string) Config::get('jwt.secret', ''));
 
         Response::ok([

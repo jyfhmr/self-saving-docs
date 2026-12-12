@@ -1,5 +1,5 @@
 const API_BASE = (import.meta.env.VITE_API_BASE_URL as string | undefined) ?? '/api';
-const TOKEN_KEY = 'nube.jwt';
+const TOKEN_KEY = 'docedoce.jwt';
 
 export class ApiError extends Error {
   status: number;
@@ -79,7 +79,7 @@ export async function apiRequest<T>(
   if (!response.ok || errorEnvelope) {
     if (response.status === 401 && !PUBLIC_PATHS.some((publicPath) => path.startsWith(publicPath))) {
       clearToken();
-      window.dispatchEvent(new Event('nube:unauthorized'));
+      window.dispatchEvent(new Event('docedoce:unauthorized'));
     }
 
     throw new ApiError(

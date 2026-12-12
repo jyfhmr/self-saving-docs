@@ -2,7 +2,7 @@
 declare(strict_types=1);
 
 // ============================================================
-// Nube Lavanda · configuración de ejemplo
+// DoceDoce · configuración de ejemplo
 // Copia este archivo a config.php y rellena los valores reales.
 // NUNCA subas config.php a un repositorio público ni a public_html.
 // TODO: rellenar con credenciales reales.
@@ -11,7 +11,7 @@ declare(strict_types=1);
 return [
     'app' => [
         'env' => 'production', // 'local' para desarrollo; 'production' en Hostinger
-        'name' => 'Nube Lavanda',
+        'name' => 'DoceDoce',
         'timezone' => 'UTC',
         'log_path' => '', // Vacío = api/logs
     ],
@@ -27,14 +27,16 @@ return [
 
     'jwt' => [
         'secret' => '', // Genera 32+ bytes aleatorios: bin2hex(random_bytes(32))
-        'issuer' => 'nube-lavanda',
+        'issuer' => 'docedoce',
         'ttl' => 86400, // 24 horas
     ],
 
+    // OJO: access_key = Access Key ID (32 hex); secret_key = Secret Access Key (64 hex).
+    // No pongas aquí el token cfat_... de la API de Cloudflare.
     'r2' => [
         'account_id' => '', // ID de cuenta de Cloudflare
-        'access_key' => '', // Access Key ID del token R2
-        'secret_key' => '', // Secret Access Key del token R2
+        'access_key' => '', // Access Key ID (32 hex). NO el token cfat_
+        'secret_key' => '', // Secret Access Key (64 hex)
         'bucket' => '', // Bucket nuevo y privado
         'endpoint' => '', // https://<account_id>.r2.cloudflarestorage.com
         'public_url' => '', // Opcional; no se usa con bucket privado
@@ -47,7 +49,7 @@ return [
     'resend' => [
         'api_key' => '',
         'from_email' => '', // Debe ser un dominio verificado en Resend
-        'from_name' => 'Nube Lavanda',
+        'from_name' => 'DoceDoce',
         'driver' => 'resend', // 'log' para desarrollo sin enviar correos
     ],
 

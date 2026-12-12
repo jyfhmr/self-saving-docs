@@ -1,4 +1,4 @@
-# Seguridad de Nube Lavanda
+# Seguridad de DoceDoce
 
 Resumen de las decisiones tomadas y checklist para producción.
 

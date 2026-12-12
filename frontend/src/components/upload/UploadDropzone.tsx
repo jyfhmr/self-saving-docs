@@ -1,6 +1,6 @@
 import { useRef, useState } from 'react';
 import type { ReactNode } from 'react';
-import { UploadCloud } from 'lucide-react';
+import { PlaneTakeoff } from 'lucide-react';
 import { AnimatePresence, motion } from 'motion/react';
 
 export function UploadDropzone({
@@ -51,7 +51,7 @@ export function UploadDropzone({
             aria-hidden
           >
             <div className="flex size-16 items-center justify-center rounded-3xl bg-white text-lavender-600 shadow-card">
-              <UploadCloud className="size-8" />
+              <PlaneTakeoff className="size-8" />
             </div>
             <p className="mt-4 text-lg font-bold text-lavender-900">Suelta los archivos aquí</p>
             <p className="mt-1 text-sm text-muted">Se subirán a {folderLabel}</p>

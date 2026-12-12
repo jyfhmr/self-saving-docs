@@ -1,7 +1,7 @@
 import { useRef } from 'react';
 import { useMatch } from 'react-router-dom';
 import { motion } from 'motion/react';
-import { Upload } from 'lucide-react';
+import { PlaneTakeoff } from 'lucide-react';
 import { useUploadQueue } from '../../hooks/useUploadQueue';
 import { ACCEPT_ATTRIBUTE } from '../../lib/files';
 
@@ -37,7 +37,7 @@ export function UploadFAB() {
         className="fixed bottom-5 right-4 z-40 flex h-14 items-center gap-2 rounded-full bg-gradient-to-br from-lavender-600 to-lavender-800 px-5 text-sm font-bold text-white shadow-[0_18px_35px_-14px_rgba(61,43,77,0.8)] transition hover:from-lavender-700 hover:to-lavender-900 focus-visible:outline-none sm:bottom-6 sm:right-6"
         aria-label="Subir archivos"
       >
-        <Upload className="size-5" aria-hidden />
+        <PlaneTakeoff className="size-5" aria-hidden />
         <span className="hidden sm:inline">Subir archivos</span>
       </motion.button>
     </>

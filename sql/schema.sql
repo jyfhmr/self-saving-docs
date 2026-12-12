@@ -1,5 +1,5 @@
 -- ============================================================
--- Nube Lavanda · esquema inicial
+-- DoceDoce · esquema inicial
 -- MySQL 8.0+ / MariaDB 10.6+ · InnoDB · utf8mb4
 --
 -- IMPORTANTE:
@@ -110,8 +110,8 @@ CREATE TABLE IF NOT EXISTS `r2_operations` (
 -- ============================================================
 -- Seed del administrador
 -- Email: admin@tudominio.com
--- Contraseña temporal: NubeLavanda!2026
--- Hash bcrypt coste 12 (prefijo $2b$, compatible con PHP 8.3).
+-- Contraseña temporal: DoceDoce!2026
+-- Hash bcrypt coste 12 (prefijo $2y$, compatible con PHP 8.3).
 -- CAMBIAR LA CONTRASEÑA EN EL PRIMER LOGIN.
 -- Si Resend aún no está configurado, usa api/scripts/set_password.php.
 -- INSERT IGNORE evita sobrescribir la contraseña si se reimporta.
@@ -119,7 +119,7 @@ CREATE TABLE IF NOT EXISTS `r2_operations` (
 INSERT IGNORE INTO `users` (`email`, `password_hash`, `role`, `quota_gb`)
 VALUES (
   'admin@tudominio.com',
-  '$2b$12$QngucsdWVsPJ8FfKaNPaD.MFhErtcx48Q941q3Ns/2OBYgAu/GSvW',
+  '$2y$12$bAYW5sx9/FI9PIFmugHbqOVeIzU9K5qMixFuxw4h8inxrZrjhL6km',
   'admin',
   0
 );

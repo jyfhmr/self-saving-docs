@@ -1,11 +1,12 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { useQueryClient } from '@tanstack/react-query';
-import { ChevronDown, Cloud, KeyRound, LogOut, UserRound } from 'lucide-react';
+import { ChevronDown, KeyRound, LogOut, Plane, UserRound } from 'lucide-react';
 import { useAuth } from '../../context/AuthContext';
 import { initials } from '../../lib/format';
 import { ChangePasswordModal } from '../auth/ChangePasswordModal';
 import { QuotaIndicator } from './QuotaIndicator';
+import { BRAND } from '../../config/branding';
 
 export function AppHeader() {
   const { user, logout } = useAuth();
@@ -39,17 +40,17 @@ export function AppHeader() {
 
   return (
     <>
-      <header className="glass safe-top sticky top-0 z-40 border-b border-lavender-200/70">
+      <header className="glass safe-top sticky top-0 z-50 border-b border-lavender-200/70">
         <div className="mx-auto flex w-full max-w-7xl items-center gap-3 px-3 py-2.5 sm:px-6 sm:py-3">
-          <Link to="/home" className="group flex min-w-0 items-center gap-2.5" aria-label="Nube Lavanda, inicio">
+          <Link to="/home" className="group flex min-w-0 items-center gap-2.5" aria-label={`${BRAND.name}, inicio`}>
             <span className="flex size-10 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-lavender-400 to-lavender-700 text-white shadow-[0_10px_20px_-12px_rgba(126,90,155,0.8)] transition group-hover:scale-105">
-              <Cloud className="size-5" aria-hidden />
+              <Plane className="size-5" aria-hidden />
             </span>
             <span className="min-w-0">
               <span className="block truncate text-sm font-extrabold tracking-tight text-lavender-900 sm:text-base">
-                Nube Lavanda
+                {BRAND.name}
               </span>
-              <span className="hidden text-[11px] font-medium text-muted sm:block">Tu espacio personal</span>
+              <span className="hidden text-[11px] font-medium text-muted sm:block">{BRAND.tagline}</span>
             </span>
           </Link>
 

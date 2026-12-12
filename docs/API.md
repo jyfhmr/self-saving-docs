@@ -1,4 +1,4 @@
-# API de Nube Lavanda
+# API de DoceDoce
 
 Base: `/api`. Todas las respuestas son JSON. Las rutas protegidas requieren:
 
@@ -32,7 +32,7 @@ Formato de error:
 Público.
 
 ```json
-{ "email": "admin@tudominio.com", "password": "NubeLavanda!2026" }
+{ "email": "admin@tudominio.com", "password": "DoceDoce!2026" }
 ```
 
 Respuesta:

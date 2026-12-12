@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { Link, useNavigate, useParams, useSearchParams } from 'react-router-dom';
 import { useQueryClient } from '@tanstack/react-query';
-import { FolderOpen, FolderX, Inbox, RefreshCw, UploadCloud } from 'lucide-react';
+import { FolderOpen, FolderX, Inbox, PlaneTakeoff, RefreshCw } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 import { useToast } from '../context/ToastContext';
 import { useDebouncedValue } from '../hooks/useDebouncedValue';
@@ -343,7 +343,7 @@ export function HomePage() {
         ) : (
           <FolderSection
             folders={visibleFolders}
-            onCreate={openCreateFolder}
+            
             onOpen={(folder) => navigate(`/home/carpeta/${folder.id}`)}
             onRename={openRenameFolder}
             onDelete={setFolderToDelete}
@@ -407,7 +407,7 @@ export function HomePage() {
                       aria-hidden
                       tabIndex={-1}
                     />
-                    <Button onClick={() => emptyUploadRef.current?.click()} icon={<UploadCloud className="size-4" aria-hidden />}>
+                    <Button onClick={() => emptyUploadRef.current?.click()} icon={<PlaneTakeoff className="size-4" aria-hidden />}>
                       Subir mis primeros archivos
                     </Button>
                   </>

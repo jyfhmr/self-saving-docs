@@ -30,7 +30,7 @@ export function ToastProvider({ children }: { children: ReactNode }) {
   const push = useCallback((type: ToastType, message: string) => {
     const id = `${Date.now()}-${Math.random().toString(16).slice(2)}`;
     setToasts((current) => [...current.slice(-4), { id, type, message }]);
-    window.setTimeout(() => remove(id), 4500);
+    window.setTimeout(() => remove(id), 4000);
   }, [remove]);
 
   const value = useMemo<ToastContextValue>(

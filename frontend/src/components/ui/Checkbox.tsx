@@ -30,9 +30,11 @@ export function Checkbox({
       <span
         aria-hidden
         className={cn(
-          'flex size-5 items-center justify-center rounded-md border border-lavender-300 bg-white text-white transition',
-          'peer-focus-visible:ring-2 peer-focus-visible:ring-lavender-500 peer-focus-visible:ring-offset-2',
-          checked && 'border-lavender-600 bg-lavender-600',
+          'flex size-5 items-center justify-center rounded-md border transition',
+          'peer-focus-visible:ring-2 peer-focus-visible:ring-emerald-500 peer-focus-visible:ring-offset-2',
+          checked
+            ? 'border-emerald-500 bg-emerald-50 text-emerald-600'
+            : 'border-lavender-300 bg-white text-transparent',
         )}
       >
         {checked ? <Check className="size-3.5" strokeWidth={3} /> : null}

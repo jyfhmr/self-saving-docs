@@ -1,6 +1,6 @@
 # Despliegue en Hostinger
 
-Guía para publicar Nube Lavanda en un plan de hosting compartido de Hostinger. **No se ejecuta Node.js ni Composer en el servidor.**
+Guía para publicar DoceDoce en un plan de hosting compartido de Hostinger. **No se ejecuta Node.js ni Composer en el servidor.**
 
 ## 0. Antes de empezar
 
@@ -45,14 +45,14 @@ Necesitas:
 4. Comprueba que existen las tablas `users`, `folders`, `files`, `password_resets`, `login_attempts` y `r2_operations`.
 5. El esquema crea el administrador:
    - Email: `admin@tudominio.com`
-   - Contraseña temporal: `NubeLavanda!2026`
+   - Contraseña temporal: `DoceDoce!2026`
    - Cámbiala en el primer acceso.
 
 ## 4. Cloudflare R2
 
 ### Bucket
 
-1. En el panel de Cloudflare, crea un bucket nuevo, por ejemplo `nube-lavanda-prod`.
+1. En el panel de Cloudflare, crea un bucket nuevo, por ejemplo `docedoce-prod`.
 2. Déjalo **privado**. No actives acceso público ni `r2.dev`.
 3. Anota el **Account ID** y el endpoint S3:
 
@@ -75,7 +75,10 @@ Necesitas:
     "AllowedOrigins": [
       "https://tudominio.com",
       "https://www.tudominio.com",
-      "http://localhost:5173"
+      "http://localhost:5173",
+      "http://127.0.0.1:5173",
+      "http://localhost:4173",
+      "http://127.0.0.1:4173"
     ],
     "AllowedMethods": ["GET", "PUT", "HEAD"],
     "AllowedHeaders": ["content-type", "range"],
@@ -91,7 +94,7 @@ Sustituye los orígenes por los de tu dominio. Sin esta configuración, el `PUT`
 
 1. En Resend, verifica tu dominio añadiendo los registros DNS que indique.
 2. Crea una API key con permiso de envío.
-3. Define el remitente, por ejemplo `Nube Lavanda <nube@tudominio.com>`.
+3. Define el remitente, por ejemplo `DoceDoce <hola@tudominio.com>`.
 4. En local puedes usar `resend.driver = 'log'` para no enviar correos reales; en producción usa `resend`.
 
 ## 6. Configuración
@@ -177,7 +180,7 @@ No cambies `RewriteBase /api/` salvo que despliegues la API en otra ruta. Si el 
 ## 10. Primer acceso
 
 1. Abre `https://tudominio.com/login`.
-2. Entra con `admin@tudominio.com` / `NubeLavanda!2026`.
+2. Entra con `admin@tudominio.com` / `DoceDoce!2026`.
 3. Cambia la contraseña desde el menú de cuenta.
    - Si Resend no está listo, usa el script CLI:
 

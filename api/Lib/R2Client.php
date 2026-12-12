@@ -221,7 +221,7 @@ final class R2Client
                 'Authorization: ' . $authorization,
                 'x-amz-content-sha256: ' . $payloadHash,
                 'x-amz-date: ' . $amzDate,
-                'User-Agent: NubeLavanda/1.0',
+                'User-Agent: DoceDoce/1.0',
             ],
             CURLOPT_TIMEOUT => 30,
             CURLOPT_CONNECTTIMEOUT => 10,

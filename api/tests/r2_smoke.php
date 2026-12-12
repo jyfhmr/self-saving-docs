@@ -11,7 +11,7 @@ if (!$r2->isConfigured()) {
     exit(2);
 }
 
-$key = '__nube_lavanda_smoke_missing_' . bin2hex(random_bytes(6));
+$key = '__docedoce_smoke_missing_' . bin2hex(random_bytes(6));
 
 try {
     $meta = $r2->headObject($key);

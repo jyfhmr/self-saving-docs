@@ -1,4 +1,4 @@
-import { createContext, useContext, useRef, useState } from 'react';
+import { createContext, useContext, useEffect, useRef, useState } from 'react';
 import type { ReactNode } from 'react';
 import { useQueryClient } from '@tanstack/react-query';
 import { useAuth } from '../context/AuthContext';
@@ -15,6 +15,7 @@ export interface UploadTask {
   status: UploadStatus;
   progress: number;
   error?: string;
+  finishedAt?: number;
 }
 
 interface UploadQueueValue {
@@ -42,6 +43,24 @@ export function UploadProvider({ children }: { children: ReactNode }) {
     setTasks(next);
   };
 
+  useEffect(() => {
+    const interval = window.setInterval(() => {
+      const now = Date.now();
+      const next = tasksRef.current.filter((task) => {
+        if (task.finishedAt === undefined) return true;
+        const ttl = task.status === 'error' ? 8000 : 4000;
+        return now - task.finishedAt < ttl;
+      });
+
+      if (next.length !== tasksRef.current.length) {
+        commit(next);
+      }
+    }, 1000);
+
+    return () => window.clearInterval(interval);
+  }, []);
+
+
   const patchTask = (id: string, patch: Partial<UploadTask>) => {
     commit(tasksRef.current.map((task) => (task.id === id ? { ...task, ...patch } : task)));
   };
@@ -62,7 +81,7 @@ export function UploadProvider({ children }: { children: ReactNode }) {
     activeRef.current += 1;
     const controller = new AbortController();
     controllers.current.set(task.id, controller);
-    patchTask(task.id, { status: 'presigning', progress: 0, error: undefined });
+    patchTask(task.id, { status: 'presigning', progress: 0, error: undefined, finishedAt: undefined });
 
     try {
       await uploadFile(task.file, task.folderId, {
@@ -74,7 +93,7 @@ export function UploadProvider({ children }: { children: ReactNode }) {
           }),
       });
 
-      patchTask(task.id, { status: 'done', progress: 100 });
+      patchTask(task.id, { status: 'done', progress: 100, finishedAt: Date.now() });
       await queryClient.invalidateQueries({ queryKey: ['files'] });
       await queryClient.invalidateQueries({ queryKey: ['folders'] });
 
@@ -87,13 +106,13 @@ export function UploadProvider({ children }: { children: ReactNode }) {
       toast.success(`"${task.file.name}" se ha subido.`);
     } catch (error) {
       if (error instanceof DOMException && error.name === 'AbortError') {
-        patchTask(task.id, { status: 'cancelled', error: undefined });
+        patchTask(task.id, { status: 'cancelled', error: undefined, finishedAt: Date.now() });
       } else {
         const message =
           error instanceof ApiError || error instanceof Error
             ? error.message
             : 'No se pudo subir el archivo.';
-        patchTask(task.id, { status: 'error', error: message });
+        patchTask(task.id, { status: 'error', error: message, finishedAt: Date.now() });
         toast.error(message);
       }
     } finally {
@@ -132,7 +151,7 @@ export function UploadProvider({ children }: { children: ReactNode }) {
     const task = tasksRef.current.find((item) => item.id === id);
 
     if (task && !['done', 'error', 'cancelled'].includes(task.status)) {
-      patchTask(id, { status: 'cancelled', error: undefined });
+      patchTask(id, { status: 'cancelled', error: undefined, finishedAt: Date.now() });
     }
 
     window.setTimeout(() => startQueued(), 0);
@@ -142,12 +161,12 @@ export function UploadProvider({ children }: { children: ReactNode }) {
     const task = tasksRef.current.find((item) => item.id === id);
     if (!task) return;
 
-    patchTask(id, { status: 'queued', progress: 0, error: undefined });
+    patchTask(id, { status: 'queued', progress: 0, error: undefined, finishedAt: undefined });
     window.setTimeout(() => startQueued(), 0);
   };
 
   const clearFinished = () => {
-    commit(tasksRef.current.filter((task) => !['done', 'cancelled'].includes(task.status)));
+    commit(tasksRef.current.filter((task) => !['done', 'cancelled', 'error'].includes(task.status)));
   };
 
   const activeCount = tasks.filter((task) => ['presigning', 'uploading', 'confirming'].includes(task.status)).length;

@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react';
-import { Cloud } from 'lucide-react';
+import { Plane } from 'lucide-react';
+import { BRAND } from '../../config/branding';
 
 export function AuthShell({
   title,
@@ -20,9 +21,10 @@ export function AuthShell({
       <div className="relative w-full max-w-md">
         <div className="mb-6 flex flex-col items-center text-center">
           <span className="flex size-16 items-center justify-center rounded-3xl bg-gradient-to-br from-lavender-400 to-lavender-700 text-white shadow-[0_18px_35px_-16px_rgba(61,43,77,0.8)]">
-            <Cloud className="size-8" aria-hidden />
+            <Plane className="size-8" aria-hidden />
           </span>
-          <p className="mt-4 text-xs font-bold uppercase tracking-[0.22em] text-lavender-600">Nube Lavanda</p>
+          <p className="mt-4 text-xs font-bold uppercase tracking-[0.22em] text-lavender-600">{BRAND.name}</p>
+          <p className="mt-1 text-[10px] font-semibold uppercase tracking-[0.24em] text-lavender-400">{BRAND.dedication}</p>
         </div>
 
         <div className="rounded-4xl border border-lavender-200 bg-white/90 p-6 shadow-soft backdrop-blur sm:p-8">
