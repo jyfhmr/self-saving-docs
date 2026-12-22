@@ -29,11 +29,20 @@ interface UploadQueueValue {
 
 const UploadQueueContext = createContext<UploadQueueValue | null>(null);
 
+// Subidas simultáneas hacia R2. Cada slot se libera en cuanto termina el PUT,
+// sin esperar a los refrescos de lista y cuota.
+const UPLOAD_CONCURRENCY = 6;
+const SYNC_DELAY_MS = 900;
+const SYNC_RESYNC_MS = 400;
+
 export function UploadProvider({ children }: { children: ReactNode }) {
   const [tasks, setTasks] = useState<UploadTask[]>([]);
   const tasksRef = useRef<UploadTask[]>([]);
   const controllers = useRef(new Map<string, AbortController>());
   const activeRef = useRef(0);
+  const syncTimerRef = useRef<number | null>(null);
+  const syncRunningRef = useRef(false);
+  const syncQueuedRef = useRef(false);
   const queryClient = useQueryClient();
   const { refreshUser } = useAuth();
   const toast = useToast();
@@ -60,13 +69,53 @@ export function UploadProvider({ children }: { children: ReactNode }) {
     return () => window.clearInterval(interval);
   }, []);
 
+  useEffect(() => {
+    return () => {
+      if (syncTimerRef.current !== null) {
+        window.clearTimeout(syncTimerRef.current);
+        syncTimerRef.current = null;
+      }
+    };
+  }, []);
+
+  const runSync = async () => {
+    if (syncRunningRef.current) {
+      syncQueuedRef.current = true;
+      return;
+    }
+
+    syncRunningRef.current = true;
+    try {
+      await Promise.all([
+        queryClient.invalidateQueries({ queryKey: ['files'] }),
+        queryClient.invalidateQueries({ queryKey: ['folders'] }),
+      ]);
+      await refreshUser();
+    } catch {
+      // La sesión puede haber caducado; el interceptor global se encarga.
+    } finally {
+      syncRunningRef.current = false;
+      if (syncQueuedRef.current) {
+        syncQueuedRef.current = false;
+        scheduleSync(SYNC_RESYNC_MS);
+      }
+    }
+  };
+
+  const scheduleSync = (delayMs: number = SYNC_DELAY_MS) => {
+    if (syncTimerRef.current !== null) return;
+    syncTimerRef.current = window.setTimeout(() => {
+      syncTimerRef.current = null;
+      void runSync();
+    }, delayMs);
+  };
 
   const patchTask = (id: string, patch: Partial<UploadTask>) => {
     commit(tasksRef.current.map((task) => (task.id === id ? { ...task, ...patch } : task)));
   };
 
   const startQueued = () => {
-    const slots = Math.max(0, 2 - activeRef.current);
+    const slots = Math.max(0, UPLOAD_CONCURRENCY - activeRef.current);
     if (slots === 0) return;
 
     const queued = tasksRef.current.filter((task) => task.status === 'queued').slice(0, slots);
@@ -86,23 +135,22 @@ export function UploadProvider({ children }: { children: ReactNode }) {
     try {
       await uploadFile(task.file, task.folderId, {
         signal: controller.signal,
-        onProgress: (percent) => patchTask(task.id, { progress: percent }),
-        onStage: (stage) =>
+        onProgress: (percent) => {
+          const current = tasksRef.current.find((item) => item.id === task.id);
+          if (current && current.progress === percent) return;
+          patchTask(task.id, { progress: percent });
+        },
+        onStage: (stage) => {
           patchTask(task.id, {
             status: stage === 'presigning' ? 'presigning' : stage === 'uploading' ? 'uploading' : 'confirming',
-          }),
+          });
+          // Al llegar a 'uploading' el presign ya creó la reserva pending: refresca cuota y listado.
+          if (stage === 'uploading') scheduleSync();
+        },
       });
 
       patchTask(task.id, { status: 'done', progress: 100, finishedAt: Date.now() });
-      await queryClient.invalidateQueries({ queryKey: ['files'] });
-      await queryClient.invalidateQueries({ queryKey: ['folders'] });
-
-      try {
-        await refreshUser();
-      } catch {
-        // La sesión puede haber caducado; el interceptor global se encarga.
-      }
-
+      scheduleSync();
       toast.success(`"${task.file.name}" se ha subido.`);
     } catch (error) {
       if (error instanceof DOMException && error.name === 'AbortError') {
@@ -113,6 +161,7 @@ export function UploadProvider({ children }: { children: ReactNode }) {
             ? error.message
             : 'No se pudo subir el archivo.';
         patchTask(task.id, { status: 'error', error: message, finishedAt: Date.now() });
+        scheduleSync();
         toast.error(message);
       }
     } finally {
